@@ -1,0 +1,19 @@
+services:
+  library-organizer:
+    build: .
+    image: library-organizer
+    container_name: library-organizer
+    env_file: .env
+    volumes:
+      - ./staging:/staging
+      - ./library:/library:ro
+      - ./data:/data
+    ports:
+      - "${HOST_HEALTH_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.health", "--check"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped

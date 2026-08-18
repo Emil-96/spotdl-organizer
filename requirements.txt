@@ -1,0 +1,4 @@
+spotipy>=2.24.0
+spotdl>=4.2.0
+apscheduler>=3.10,<4
+mutagen>=1.47

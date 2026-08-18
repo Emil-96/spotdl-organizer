@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+data/
+staging/
+library/
+*.db
+*.db-wal
+*.db-shm
+.spotipy-cache
+test-files/
+test-files-after-beets/
